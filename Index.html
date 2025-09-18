@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Moon Nannu — Kaa Huaa Mere Bache ko </title>
+<style>
+  :root{
+    --bg1:#0b0a1a; --bg2:#16113a;
+    --panel: rgba(255,255,255,.08);
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    height:100%; margin:0; color:#fff;
+    font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  }
+  #sky{ position:fixed; inset:0; z-index:0; display:block; background: transparent; }
+
+  .scroller{
+    position:relative; z-index:1; height:100dvh; overflow-y:auto;
+    scroll-behavior:smooth; scroll-snap-type: y mandatory; /* crisp paging */ 
+  }
+  section{
+    position:relative; min-height:100dvh; display:grid; place-items:center;
+    padding:14vh 6vw 18vh; scroll-snap-align:start;
+  }
+  .card{
+    width:min(860px, 92vw); background: var(--panel);
+    border:1px solid rgba(255,255,255,.14); border-radius:18px; padding:24px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    margin-right:120px;
+  }
+  @supports (backdrop-filter: blur(8px)){
+    .card{ backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  }
+  .title{ margin:0 6px 6px; font-size: clamp(28px,6vw,52px); font-weight:800; letter-spacing:.2px; }
+  .para{ margin:6px 6px 0; font-size: clamp(15px,3.2vw,19px); opacity:.95; }
+
+  .dock-wrap{
+    position:fixed; right:14px; top:50%; transform: translateY(-50%);
+    z-index:3; perspective: 900px;
+  }
+  .dock{
+    display:flex; flex-direction:column; gap:10px; padding:10px;
+    border-radius:16px;
+    background: linear-gradient(160deg, rgba(255,255,255,.18), rgba(255,255,255,.08));
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow: 0 18px 36px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+    transform: rotateY(-12deg) rotateX(4deg);
+  }
+  @supports (backdrop-filter: blur(10px)){
+    .dock{ backdrop-filter: blur(10px) saturate(1.05); -webkit-backdrop-filter: blur(10px) saturate(1.05); }
+  }
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    padding:10px 12px; border-radius:12px; font-weight:800;
+    color:#1a1435; background: linear-gradient(90deg, #ffd6f2, #f7b8ea);
+    box-shadow: 0 10px 22px rgba(255,126,195,.25), inset 0 0 0 1px rgba(255,255,255,.7);
+    transition: transform .12s ease, filter .2s ease;
+    display:flex; align-items:center; gap:8px;
+  }
+  .btn:hover{ transform: translateZ(14px) rotateX(2deg) rotateY(-2deg); filter: brightness(1.08); }
+  .btn span{ opacity:.9; }
+
+  @media (max-width: 520px){
+    .card{ margin-right:100px; }
+    .btn{ padding:9px 10px; }
+    .btn span{ display:none; }
+  }
+
+  .hint{ display:none; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<!-- Right‑center actions -->
+<div class="dock-wrap">
+  <div class="dock" id="dock">
+    <button class="btn" id="bHugs">🤗 <span>Hugs</span></button>
+    <button class="btn" id="bHearts">💗 <span>Hearts</span></button>
+    <button class="btn" id="bStars">⭐ <span>Stars</span></button>
+    <button class="btn" id="bForehead">🌙 <span>Forehead</span></button>
+    <button class="btn" id="bGlow">✨ <span>Glow</span></button>
+    <button class="btn" id="bPetals">🌸 <span>Petals</span></button>
+  </div>
+</div>
+
+<main class="scroller" id="scroller">
+  <section id="sNight">
+    <div class="card">
+      <h1 class="title">Moon& Star Me & You </h1>
+      <p class="para">Kaa Hua mere Bachee ko? Bcha tension nhi lete okay sab Theek hoga Mai hu na Dkeho Aise hi Calm Moon ke sath star ki trh.</p>
+    </div>
+  </section>
+  <section id="sAurora">
+    <div class="card">
+      <h2 class="title">The Positivity Of your Presence </h2>
+      <p class="para">Nannu , Aap to mera strong bcha ho na , Aap hi to Mujhe Strong bnate ho  aise nhi Negative sochte baabu mere bachee pyaaru  dekho ye positive light Aurora lights aisi hi aapki presence h  .</p>
+    </div>
+  </section>
+  <section id="sClouds">
+    <div class="card">
+      <h2 class="title">Challanges + Not Rain My Tears </h2>
+      <p class="para">Kabi Kabi Life me Aise Storms aate hai nannu hame strong rehna chahiye aaur aap to bohot strong ho aur ye rain bhi mere tears of joy hai main jab b aapke saath hota hu mujhe aise hi Aankho me aansu aate h aap bohot pyaare ho, ye storm bhi hatt jayega jaldi jaan be strong im with you. Aap Bohot pyaare ho Nannu pReshan mat hua kro</p>
+    </div>
+  </section>
+  <section id="sHeaven">
+    <div class="card">
+      <h2 class="title">After The Storm Its always Sunlight</h2>
+      <p class="para">Storms Hatne ke baad bas happiness hogi  peace hoga positivy hogi Ham saath me bohot time spend krenge hamesha sath rehnge sab kuch acha acha hoga Aap mere saath ho to sab kuch acha hai Nannu Mere Pyare bchee meri jaan mere zuvu , my universe Myon Duniya ,Meri Aankho ka Taara Mera pyaara Bchaa:- Nannu(Moon) .</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ===== Canvas engine with themed scenes (one canvas, fast paths) ===== */
+const FLOAT_TEXT = ['Nannu','Pyaaru','Sab theek hoga','My Moon','i miss you','mera bchaa']; // edit
+
+const cvs = document.getElementById('sky');
+const ctx = cvs.getContext('2d');
+let dpr = 1; let W=0,H=0;
+function resize(){ W=cvs.clientWidth=innerWidth; H=cvs.clientHeight=innerHeight; cvs.width=W*dpr|0; cvs.height=H*dpr|0; ctx.setTransform(dpr,0,0,dpr,0,0); }
+addEventListener('resize', resize, {passive:true}); resize();
+
+/* Budgets */
+const MAX_STARS=140, MAX_HEARTS=140, MAX_PUFFS=160, MAX_EMOJI=120, MAX_METEORS=8, MAX_PETALS=90, MAX_WORDS=90, MAX_CLOUDS=14, MAX_RAIN=160;
+
+/* State */
+const stars=new Array(MAX_STARS), hearts=[], puffs=[], emojis=[], meteors=[], foreheadK=[], petals=[], words3D=[], clouds=[], rain=[];
+let moonGlow=0;
+let theme = 'night'; // night | aurora | clouds | heaven
+let auroraPower=0, cloudPower=0, rainPower=0, goldPower=0; // smoothly fade per scene
+
+/* Stars */
+for(let i=0;i<MAX_STARS;i++){ stars[i]={ x:Math.random()*W, y:Math.random()*H, z:Math.random(), r:Math.random()*1.2+.6, t:Math.random()*6.283 }; }
+
+/* Clouds seed */
+for(let i=0;i<MAX_CLOUDS;i++){ clouds.push({ x:Math.random()*W, y:Math.random()*H*0.75, s:0.7+Math.random()*0.9, vx:(Math.random()*0.25-0.12) }); }
+
+/* Caches */
+const cache=new Map();
+function getEmoji(ch,size){
+  const key='E:'+ch+'_'+size; if(cache.has(key)) return cache.get(key);
+  const off=document.createElement('canvas'); const c2=off.getContext('2d');
+  c2.font=`${size}px system-ui, Apple Color Emoji, Segoe UI Emoji`; c2.textAlign='center'; c2.textBaseline='middle';
+  const w=Math.ceil(c2.measureText(ch).width)+6, h=Math.ceil(size*1.2)+6; off.width=w; off.height=h;
+  c2.font=`${size}px system-ui, Apple Color Emoji, Segoe UI Emoji`; c2.textAlign='center'; c2.textBaseline='middle';
+  c2.fillText(ch, w/2, h/2);
+  const bmp={canvas:off, w, h}; cache.set(key,bmp); return bmp;
+}
+function getTextBitmap(text,size=12,weight='700'){
+  const key='T:'+text+'_'+size+'_'+weight; if(cache.has(key)) return cache.get(key);
+  const off=document.createElement('canvas'); const c2=off.getContext('2d');
+  c2.font=`${weight} ${size}px system-ui, Segoe UI, Arial`; c2.textAlign='center'; c2.textBaseline='middle';
+  const w=Math.ceil(c2.measureText(text).width)+6, h=Math.ceil(size*1.2)+6; off.width=w; off.height=h;
+  c2.font=`${weight} ${size}px system-ui, Segoe UI, Arial`; c2.textAlign='center'; c2.textBaseline='middle';
+  c2.fillStyle='rgba(255,255,255,0.75)'; c2.fillText(text, w/2, h/2);
+  const bmp={canvas:off, w, h}; cache.set(key,bmp); return bmp;
+}
+
+/* Words (busy drift, no rotation) */
+function seedWords3D(words){
+  words3D.length = 0;
+  const COUNT=Math.min(MAX_WORDS, words.length*14);
+  for(let i=0;i<COUNT;i++){
+    const txt=words[i%words.length], size=12+(Math.random()*4|0), bmp=getTextBitmap(txt,size,'700');
+    const d=0.25+Math.random()*0.75, phase=Math.random()*6.283, amp=12+Math.random()*18;
+    words3D.push({ b:bmp, x:Math.random()*W, y:Math.random()*H, d, s:0.9+d*0.8, a:0.10+d*0.12, vx:0, vy:-(0.09+Math.random()*0.12), phase, spd:0.4+Math.random()*0.6, amp:amp });
+  }
+}
+seedWords3D(FLOAT_TEXT);
+
+/* Spawners */
+function spawnHeart(x){ if(hearts.length>=MAX_HEARTS) return; hearts.push({ x:x ?? (Math.random()*W|0), y:(H+10)|0, vx:((Math.random()-.5)*0.4), vy: (-(0.9+Math.random()*0.6)), s:(0.8+Math.random()*0.4), life:4+Math.random()*3, hue:330+Math.random()*14 }); }
+function spawnPuffs(x){ const n=14, cx=x ?? (W*0.5|0); for(let i=0;i<n;i++){ if(puffs.length>=MAX_PUFFS) break; puffs.push({ x:(cx+(Math.random()*60-30))|0, y:(H+Math.random()*30)|0, vx:((Math.random()*0.5-0.25)), vy: (-(0.6+Math.random()*0.5)), s:(14+Math.random()*18), life:4+Math.random()*3 }); } }
+function spawnEmojis(list,x){ const n=10, cx=x ?? (W*0.5|0); for(let i=0;i<n;i++){ if(emojis.length>=MAX_EMOJI) break; const ch=list[i%list.length]; const sz=20+(Math.random()*8|0); const bmp=getEmoji(ch,sz); emojis.push({ b:bmp, x:(cx+(Math.random()*50-25))|0, y:(H+Math.random()*30)|0, vx:((Math.random()*0.8-0.4)), vy: (-(1.0+Math.random()*0.8)), life:3+Math.random()*2 }); } }
+function spawnMeteors(k=4){ for(let i=0;i<k;i++){ if(meteors.length>=MAX_METEORS) break; const left=Math.random()<0.5; meteors.push({ x:left?-30:W+30, y:10+Math.random()*H*0.5, vx:left?3+Math.random()*1.6:-(3+Math.random()*1.6), vy:1.0+Math.random()*1.2, life:3.3 }); } }
+function spawnForehead(){ const yTop=(H*0.22)|0, n=14; for(let i=0;i<n;i++){ foreheadK.push({ x:(W*(0.38+Math.random()*0.24))|0, y:(yTop+(Math.random()*18-9))|0, vx:((Math.random()*0.25-0.12)), vy:(-(0.22+Math.random()*0.14)), s:(0.6+Math.random()*0.25), life:3.5+Math.random()*2 }); } }
+function spawnPetals(n=60){ for(let i=0;i<n;i++){ if(petals.length>=MAX_PETALS) break; petals.push({ x:(Math.random()*W)|0, y:(-20 - Math.random()*80)|0, vx:(Math.random()*0.3-0.15), vy:(0.6+Math.random()*0.5), s:(0.7+Math.random()*0.8), rot:Math.random()*6.283, vr:(Math.random()*0.02-0.01), life:6+Math.random()*4 }); } }
+function spawnRainBurst(n=120){ for(let i=0;i<n;i++){ if(rain.length>=MAX_RAIN) break; rain.push({ x:(Math.random()*W)|0, y:(-Math.random()*H)|0, vx:0, vy:(2.6+Math.random()*1.4), life: 4+Math.random()*3 }); } }
+
+/* Helpers */
+function drawHeart(x,y,s,h){
+  ctx.save(); ctx.translate(x|0,y|0); ctx.scale(s,s); ctx.rotate(-Math.PI/4);
+  ctx.fillStyle=`hsl(${h} 90% 76%)`;
+  ctx.beginPath(); ctx.moveTo(0,-12); ctx.lineTo(12,0); ctx.lineTo(0,12); ctx.lineTo(-12,0); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.arc(-6,-6,8,0,6.283); ctx.arc(6,-6,8,0,6.283); ctx.fill();
+  ctx.restore();
+}
+function drawHalo(x,y,r,a){ ctx.globalAlpha = Math.max(0,Math.min(1,a))*0.22; ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(x|0,y|0,r,0,6.283); ctx.fill(); ctx.globalAlpha=1; }
+function drawPetal(x,y,s,rot){ ctx.save(); ctx.translate(x|0,y|0); ctx.rotate(rot); ctx.scale(s,s);
+  ctx.fillStyle = 'rgba(255,180,210,0.92)'; ctx.beginPath();
+  ctx.moveTo(0,-10); ctx.bezierCurveTo(10,-6, 10,6, 0,10); ctx.bezierCurveTo(-10,6, -10,-6, 0,-10); ctx.fill(); ctx.restore(); }
+function drawCloud(cx,cy,sc){ ctx.save(); ctx.translate(cx|0,cy|0); ctx.scale(sc,sc);
+  ctx.fillStyle='rgba(255,255,255,.22)'; ctx.beginPath();
+  ctx.arc(-24,0,26,0,6.283); ctx.arc(0,-10,34,0,6.283); ctx.arc(24,2,28,0,6.283); ctx.fill(); ctx.restore(); }
+
+/* Parallax */
+let parX=0.5, parY=0.5, tParX=0.5, tParY=0.5;
+addEventListener('pointermove', e=>{ tParX=e.clientX/innerWidth; tParY=e.clientY/innerHeight; }, {passive:true});
+
+/* Words draw */
+function drawWords(offX,offY,dt,boost=1){
+  const prevComp = ctx.globalCompositeOperation; ctx.globalCompositeOperation='lighter';
+  for(let i=words3D.length-1;i>=0;i--){
+    const w=words3D[i]; const sway=Math.sin((w.phase += w.spd*dt))*w.amp;
+    const px=(w.x+sway)+offX*(w.d*1.2), py=w.y+offY*(w.d*1.0);
+    const dw=(w.b.w*w.s)|0, dh=(w.b.h*w.s)|0;
+    ctx.globalAlpha = w.a; ctx.drawImage(w.b.canvas, (px-(dw>>1))|0, (py-(dh>>1))|0, dw, dh); ctx.globalAlpha=1;
+    w.y += (w.vy*boost)*60*dt; if(w.y<-20){ w.y=H+20; w.x=Math.random()*W; }
+    if(w.x<-40) w.x=W+40; else if(w.x>W+40) w.x=-40;
+  }
+  ctx.globalCompositeOperation=prevComp;
+}
+
+/* Loop */
+let prev = performance.now(), wordsBoostUntil=0;
+function loop(){
+  const now=performance.now(); let dt=(now-prev)/1000; if(dt>0.05) dt=0.05; prev=now;
+  parX += (tParX - parX)*0.08; parY += (tParY - parY)*0.08;
+  const offX=(parX-0.5)*20, offY=(parY-0.5)*14;
+
+  // Theme fades
+  auroraPower += ((theme==='aurora'?1:0) - auroraPower)*0.06;
+  cloudPower  += ((theme==='clouds'?1:0) - cloudPower)*0.06;
+  rainPower   += ((theme==='clouds'?1:0) - rainPower)*0.06;
+  goldPower   += ((theme==='heaven'?1:0) - goldPower)*0.06;
+
+  // Background: blend between deep night and golden heaven
+  const top = `rgba(${10+100*goldPower|0}, ${10+60*goldPower|0}, ${30+40*goldPower|0}, 1)`;
+  const mid = `rgba(${18+80*goldPower|0}, ${14+60*goldPower|0}, ${60+10*goldPower|0}, 1)`;
+  const bot = `rgba(${36+120*goldPower|0}, ${20+110*goldPower|0}, ${90+40*goldPower|0}, 1)`;
+  const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,top); bg.addColorStop(0.5,mid); bg.addColorStop(1,bot);
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+  // Stars
+  ctx.fillStyle='#fff';
+  for(let i=0;i<MAX_STARS;i++){
+    const s=stars[i]; const tw=0.55+0.45*Math.sin((s.t += 0.02 + s.z*0.03));
+    ctx.globalAlpha= tw*(1-0.5*goldPower);
+    ctx.beginPath(); ctx.arc(((s.x+offX*s.z)|0), ((s.y+offY*s.z)|0), s.r, 0, 6.283); ctx.fill();
+    s.y -= (0.02 + s.z*0.05)*60*dt;
+    if(s.y<-8){ s.y=H+8; s.x=Math.random()*W; }
+  }
+  ctx.globalAlpha=1;
+
+  // Moon
+  const mx=(W*0.5 + offX*0.4)|0, my=(H*0.46 + offY*0.4)|0, mr=Math.min(W,H)*0.11;
+  ctx.fillStyle='#eae6ff'; ctx.beginPath(); ctx.arc(mx,my,mr,0,6.283); ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,0.06)'; ctx.beginPath();
+  ctx.arc((mx+mr*0.18)|0,(my+mr*0.05)|0, mr*0.12, 0, 6.283);
+  ctx.arc((mx-mr*0.08)|0,(my+mr*0.16)|0, mr*0.08, 0, 6.283);
+  ctx.arc((mx+mr*0.04)|0,(my-mr*0.10)|0, mr*0.07, 0, 6.283);
+  ctx.fill();
+  if(moonGlow>0){ drawHalo(mx,my,mr*1.25, moonGlow); ctx.globalAlpha=moonGlow*0.35; ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(mx,my,mr*1.05,0,6.283); ctx.fill(); ctx.globalAlpha=1; moonGlow=Math.max(0,moonGlow-dt*0.6); }
+
+  // Aurora (if active)
+  if(auroraPower>0.02){
+    ctx.save(); ctx.globalCompositeOperation='screen'; const layers=3;
+    for(let i=0;i<layers;i++){
+      const amp=(40+i*18)*auroraPower, wv=0.006+i*0.002, dy=40+i*32;
+      ctx.beginPath(); ctx.moveTo(0,my+dy);
+      for(let x=0;x<=W;x+=8){ const yy=my+dy + Math.sin(x*wv + now*0.02 + i)*amp; ctx.lineTo(x,yy); }
+      const ag=ctx.createLinearGradient(0,my+dy-80,W,my+dy+80);
+      ag.addColorStop(0,`rgba(143,92,255,${0.06*auroraPower})`);
+      ag.addColorStop(0.5,`rgba(57,225,255,${0.08*auroraPower})`);
+      ag.addColorStop(1,`rgba(255,123,191,${0.06*auroraPower})`);
+      ctx.strokeStyle=ag; ctx.lineWidth=14-i*3; ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Clouds
+  if(cloudPower>0.02){
+    for(const c of clouds){
+      c.x += c.vx*60*dt*(0.6+0.4*cloudPower);
+      if(c.x<-80) c.x=W+80; if(c.x>W+80) c.x=-80;
+      drawCloud(c.x + offX*0.2, c.y + offY*0.2, c.s*(0.7+0.6*cloudPower));
+    }
+  }
+
+  // Rain
+  if(rainPower>0.02){
+    if(rain.length<MAX_RAIN*rainPower) spawnRainBurst(30);
+    ctx.lineWidth=1; ctx.strokeStyle='rgba(255,255,255,0.55)';
+    for(let i=rain.length-1;i>=0;i--){
+      const r=rain[i];
+      ctx.beginPath(); ctx.moveTo(r.x|0,r.y|0); ctx.lineTo((r.x-2)|0,(r.y-8)|0); ctx.stroke();
+      r.y += r.vy*60*dt; r.life -= dt;
+      if(r.y>H+20 || r.life<=0) rain.splice(i,1);
+    }
+  }
+
+  // Words (boost a bit in aurora)
+  const boost = auroraPower>0.05 ? 1.15 : 1.0;
+  drawWords(offX,offY,dt,boost);
+
+  // Petals
+  for(let i=petals.length-1;i>=0;i--){
+    const p=petals[i];
+    drawPetal(p.x + (offX*0.04|0), p.y + (offY*0.04|0), p.s, p.rot);
+    p.x += p.vx*60*dt; p.y += p.vy*60*dt; p.rot += p.vr; p.life -= dt;
+    if(p.life<=0 || p.y>H+40) petals.splice(i,1);
+  }
+
+  // Hearts
+  for(let i=hearts.length-1;i>=0;i--){
+    const h=hearts[i]; drawHeart(h.x + (offX*0.04|0), h.y + (offY*0.04|0), h.s, h.hue);
+    h.x += h.vx*60*dt; h.y += h.vy*60*dt; h.life -= dt;
+    if(h.life<=0 || h.y<-24) hearts.splice(i,1);
+  }
+
+  // Puffs
+  for(let i=puffs.length-1;i>=0;i--){
+    const p=puffs[i]; const a=Math.max(0,Math.min(1,p.life/6));
+    ctx.globalAlpha=a*0.5; ctx.fillStyle='#ffd1f0'; ctx.beginPath(); ctx.arc((p.x|0),(p.y|0), p.s, 0, 6.283); ctx.fill(); ctx.globalAlpha=1;
+    p.x += p.vx*60*dt; p.y += p.vy*60*dt; p.life -= dt;
+    if(p.life<=0 || p.y<-30) puffs.splice(i,1);
+  }
+
+  // Forehead kisses
+  for(let i=foreheadK.length-1;i>=0;i--){
+    const k=foreheadK[i]; const a=Math.max(0,Math.min(1,k.life/4));
+    ctx.globalAlpha=0.7*a; drawHeart((k.x-8)|0, k.y|0, 0.55*k.s, 340); drawHeart((k.x+8)|0, k.y|0, 0.55*k.s, 335); ctx.globalAlpha=1;
+    drawHalo(k.x, k.y, 18*k.s, 0.6*a);
+    k.x += k.vx*60*dt; k.y += k.vy*60*dt; k.life -= dt;
+    if(k.life<=0 || k.y<-24) foreheadK.splice(i,1);
+  }
+
+  // Emojis
+  for(let i=emojis.length-1;i>=0;i--){
+    const m=emojis[i]; m.x += m.vx*60*dt; m.y += m.vy*60*dt; m.life -= dt;
+    const dx=(m.x - m.b.w/2)|0, dy=(m.y - m.b.h/2)|0; ctx.drawImage(m.b.canvas, dx, dy);
+    if(m.life<=0 || m.y<-30) emojis.splice(i,1);
+  }
+
+  // Meteors
+  ctx.lineWidth=2; ctx.strokeStyle='rgba(255,255,255,0.9)';
+  for(let i=meteors.length-1;i>=0;i--){
+    const m=meteors[i]; m.x += m.vx*60*dt; m.y += m.vy*60*dt; m.life -= dt;
+    ctx.beginPath(); ctx.moveTo(m.x|0,m.y|0); ctx.lineTo((m.x - m.vx*12)|0, (m.y - m.vy*12)|0); ctx.stroke();
+    if(m.life<=0 || m.x<-50 || m.x>W+50 || m.y>H+50) meteors.splice(i,1);
+  }
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* Buttons */
+function cx(el){ const r=el.getBoundingClientRect(); return (r.left + r.width/2)|0; }
+bHugs.addEventListener('click', e=>{ const x=cx(e.currentTarget); spawnPuffs(x); spawnEmojis(['🤗','🫂'], x); });
+bHearts.addEventListener('click', e=>{ const x=cx(e.currentTarget); for(let i=0;i<20;i++) spawnHeart(x); });
+bStars.addEventListener('click', ()=>{ spawnMeteors(5); });
+bForehead.addEventListener('click', ()=>{ spawnForehead(); });
+bGlow.addEventListener('click', ()=>{ moonGlow = Math.min(1, moonGlow + 0.8); });
+bPetals.addEventListener('click', ()=>{ spawnPetals(60); });
+
+/* ===== Scroll‑based theme switching (IntersectionObserver) ===== */
+const io = new IntersectionObserver((entries)=>{
+  for(const en of entries){
+    if(!en.isIntersecting) continue;
+    const id = en.target.id;
+    if(id==='sNight'){ theme='night'; for(let i=0;i<10;i++) spawnHeart(W*0.5|0); }          // gentle welcome
+    if(id==='sAurora'){ theme='aurora'; spawnMeteors(4); spawnEmojis(['✨','🌟','⭐'], W*0.5|0); wordsBoostUntil=performance.now()+4000; } // sky dance
+    if(id==='sClouds'){ theme='clouds'; spawnRainBurst(120); }                               // start rain
+    if(id==='sHeaven'){ theme='heaven'; moonGlow=Math.min(1,moonGlow+1); spawnPetals(80); }  // golden bloom
+  }
+},{ root:null, rootMargin:'0px 0px -10% 0px', threshold:0.6 }); // efficient per-section triggers [MDN]
+document.querySelectorAll('main.scroller > section').forEach(sec=> io.observe(sec));
+</script>
+</body>
+</html>
